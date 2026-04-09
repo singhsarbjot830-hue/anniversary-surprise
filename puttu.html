@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+
+<title>Happy Anniversary Ayuu baby ❤️</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- stylish font -->
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+margin:0;
+font-family:'Dancing Script',cursive;
+background:linear-gradient(#ffd1dc,#ff9aa2);
+text-align:center;
+overflow:hidden;
+}
+
+/* title */
+
+h1{
+margin-top:20px;
+color:#b30059;
+font-size:8vw;
+}
+
+/* envelope */
+
+#envelope{
+margin-top:25vh;
+font-size:20vw;
+cursor:pointer;
+animation:shake 1.5s infinite;
+color:#b30059;
+}
+
+@keyframes shake{
+0%{transform:rotate(-6deg);}
+50%{transform:rotate(6deg);}
+100%{transform:rotate(-6deg);}
+}
+
+/* letter */
+
+#letter{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:white;
+padding:8vw;
+box-sizing:border-box;
+font-size:6vw;
+color:#b30059;
+overflow:auto;
+line-height:1.6;
+}
+
+/* proposal */
+
+#proposal{
+display:none;
+margin-top:6vh;
+font-size:7vw;
+}
+
+/* buttons */
+
+button{
+padding:3vw 6vw;
+margin:2vw;
+border:none;
+border-radius:30px;
+font-size:5vw;
+cursor:pointer;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff4d6d;
+}
+
+/* final screen */
+
+#final{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(#ff9aa2,#ffd1dc);
+color:#b30059;
+font-size:12vw;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+animation:pulse 1s infinite alternate;
+}
+
+@keyframes pulse{
+from{transform:scale(1);}
+to{transform:scale(1.05);}
+}
+
+/* burst */
+
+.burst{
+position:fixed;
+font-size:8vw;
+animation:burst 1s forwards;
+}
+
+@keyframes burst{
+from{transform:scale(1);opacity:1;}
+to{transform:scale(3);opacity:0;}
+}
+
+/* floating hearts */
+
+.heart{
+position:fixed;
+font-size:7vw;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+from{transform:translateY(-10vh);}
+to{transform:translateY(100vh);}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>HAPPY ANNIVERSARY AYUU BABY ❤️</h1>
+
+<div id="envelope" onclick="openLetter()">
+💌
+<br>
+Tap to open
+</div>
+
+<div id="letter">
+
+<div id="text"></div>
+
+<div id="proposal">
+
+💍 Will you be my girlfriend? 💖
+
+<br>
+
+<button id="yes" onclick="finalLove()">YES ❤️</button>
+
+<button id="no" onclick="moveNo()">NO 😜</button>
+
+</div>
+
+</div>
+
+<div id="final">
+I LOVE YOU ❤️
+<br>
+AYUU BABY 💖
+</div>
+
+<audio autoplay loop>
+<source src="music.mp3">
+</audio>
+
+<script>
+
+var message=`hey darling my bcha my baby how's the gift 💖  
+
+this is just the beggining of the beautiful ❤️  
+
+it is been 2 years we are together and we spent these two years with each other very very beautifully 🥰  
+
+yeah i know we both have many misunderstanding but we never leave each other 🤞  
+
+How much i will write is less for you i can't express the feeling how i feel for you 💞  
+
+finally after two years we committed each other that yes we are in love with each other ❤️  
+
+baby you know i want we will grow together no matter how much difficulties we have to face  
+
+just be with each other in every ups and downs 🤞🫀  
+
+you are my heart and i never want to loose you my JAAN 💖  
+
+I love you much which can never be expressed through letters and chats  
+
+it is in my heart and in my eyes ❤️  
+
+YOU ARE MINE BABY ❤️  
+
+YOU ARE MY PRETTY DEFINATION OF BEAUTYYYYYYYYYYYY 😍  
+
+Happy anniversary my future WIFEY 💍`;
+
+
+
+function openLetter(){
+
+document.getElementById("letter").style.display="block";
+
+typeWriter();
+
+}
+
+
+
+/* typing */
+
+var i=0;
+
+function typeWriter(){
+
+if(i < message.length){
+
+document.getElementById("text").innerHTML += message.charAt(i);
+
+i++;
+
+setTimeout(typeWriter,20);
+
+}
+
+else{
+
+document.getElementById("proposal").style.display="block";
+
+}
+
+}
+
+
+
+/* NO move */
+
+function moveNo(){
+
+var btn=document.getElementById("no");
+
+btn.style.position="relative";
+
+btn.style.left=Math.random()*40+"vw";
+
+btn.style.top=Math.random()*20+"vh";
+
+}
+
+
+
+/* final screen */
+
+function finalLove(){
+
+document.getElementById("final").style.display="flex";
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.className="burst";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top=Math.random()*100+"vh";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),1000);
+
+}
+
+}
+
+
+
+/* floating hearts */
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),6000);
+
+},500);
+
+
+</script>
+
+</body>
+
+</html>
